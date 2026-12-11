@@ -23,4 +23,16 @@ public class AppTest extends TestCase {
 
         assertTrue(true);
     }
+
+    public void testLoginWithEmptyUsername() {
+        App app = new App();
+
+        assertFalse(app.login("", "admin123"));
+    }
+
+    public void testLoginWithEmptyPassword() {
+        App app = new App();
+
+        assertFalse(app.login("admin", ""));
+    }
 }
