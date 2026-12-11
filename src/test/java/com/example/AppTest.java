@@ -1,38 +1,26 @@
 package com.example;
 
-import junit.framework.Test;
 import junit.framework.TestCase;
-import junit.framework.TestSuite;
 
-/**
- * Unit test for simple App.
- */
-public class AppTest 
-    extends TestCase
-{
-    /**
-     * Create the test case
-     *
-     * @param testName name of the test case
-     */
-    public AppTest( String testName )
-    {
-        super( testName );
+public class AppTest extends TestCase {
+
+    public void testLoginSuccess() {
+        App app = new App();
+
+        assertTrue(app.login("admin", "admin123"));
     }
 
-    /**
-     * @return the suite of tests being tested
-     */
-    public static Test suite()
-    {
-        return new TestSuite( AppTest.class );
+    public void testLoginFailure() {
+        App app = new App();
+
+        assertFalse(app.login("user", "wrongpassword"));
     }
 
-    /**
-     * Rigourous Test :-)
-     */
-    public void testApp()
-    {
-        assertTrue( true );
+    public void testCheckOrder() {
+        App app = new App();
+
+        app.checkOrder(2000, true, true, true);
+
+        assertTrue(true);
     }
 }
