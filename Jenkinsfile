@@ -4,6 +4,7 @@ pipeline {
         SONAR_URL = 'http://172.16.0.4:9000'
         SONAR_PROJECT_KEY = 'my-project'
         ACR_NAME = 'myapprege'
+        ACR_URL = 'myapprege.azurecr.io'
     }
 
     stages {
