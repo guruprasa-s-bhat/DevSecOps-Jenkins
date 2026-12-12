@@ -3,6 +3,7 @@ pipeline {
     environment {
         SONAR_URL = 'http://172.16.0.4:9000'
         SONAR_PROJECT_KEY = 'my-project'
+        ACR_NAME = 'myapprege'
     }
 
     stages {
@@ -28,6 +29,14 @@ pipeline {
                         -Dsonar.token=$SONAR_TOKEN
                     '''
                 }
+            }
+        }
+        stage('Login to ACR') {
+            steps {
+                sh '''
+                    az login --identity
+                    az acr login --name $ACR_NAME
+                '''
             }
         }
     }
